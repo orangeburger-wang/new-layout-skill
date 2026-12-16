@@ -1,0 +1,1203 @@
+{
+  "version": 3,
+  "updated": "2026-12-16",
+  "scoring": {
+    "percent": 90,
+    "inputs": [
+      "B-01",
+      "B-02",
+      "B-03",
+      "B-04",
+      "B-05",
+      "B-06",
+      "B-07",
+      "D-10"
+    ],
+    "factoryData": [
+      "I-01",
+      "I-02",
+      "A-06",
+      "C-01"
+    ],
+    "testPoints": [
+      "D-11",
+      "J-01",
+      "J-02"
+    ],
+    "boardWritten": [
+      "K-04",
+      "K-05"
+    ],
+    "requirements": [
+      "D-05",
+      "D-06",
+      "G-03"
+    ],
+    "nativeMissing": "原生 DRC 不完整或状态不一致",
+    "jointFailed": "关键网络联合预演未通过，查看 joint.missing、invalid、conflicts"
+  },
+  "title": "PCB 设计自检评分表",
+  "severity": {
+    "P0": "硬性阻断，有失败不得推进，缺证据不得放行",
+    "P1": "重要功能或制造风险，需整改复测后再提交评审",
+    "P2": "工艺优化、可维护性或表达质量，未达标列为改善项"
+  },
+  "check": {
+    "auto": "有适用脚本和完整输入时自动核对",
+    "semi": "脚本提取数据，结合器件、工艺或人工复核",
+    "manual": "需对照图纸、规格书或目检，留存证据"
+  },
+  "domains": [
+    {
+      "id": "A",
+      "name": "设计输入与一致性",
+      "refs": [
+        "IPC-2221",
+        "IPC-2222",
+        "项目规则"
+      ],
+      "items": [
+        {
+          "id": "A-01",
+          "title": "原理图与 PCB 网络映射",
+          "criterion": "按唯一 ID、位号、引脚及全部同号焊盘双向比对，核验 NC、别名、映射及授权网桥，未解释差异为零",
+          "check": "auto",
+          "severity": "P0",
+          "evidence": "位号/焊盘/两侧网络名",
+          "points": 1.5,
+          "stage": "I"
+        },
+        {
+          "id": "A-02",
+          "title": "单引脚网络已解释",
+          "criterion": "逐项核对保留、测试、NC 及未用引脚处理，非预期单引脚网络为零",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网名/引脚",
+          "points": 0.5,
+          "stage": "I"
+        },
+        {
+          "id": "A-03",
+          "title": "原理图编译与 ERC",
+          "criterion": "编译及 ERC 无错误，警告逐条解释，规则范围、被豁免对象可追踪",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "检查时间/规则集",
+          "points": 0.8,
+          "stage": "I"
+        },
+        {
+          "id": "A-04",
+          "title": "设计 BOM 与器件集合",
+          "criterion": "逐位号核对设计 BOM、DNP 及机械件例外。实际装配变体另由 I-06 核对",
+          "check": "auto",
+          "severity": "P0",
+          "evidence": "缺失/多余位号",
+          "points": 0.6,
+          "stage": "L"
+        },
+        {
+          "id": "A-05",
+          "title": "料号引脚映射",
+          "criterion": "核对器件型号、引脚编号与功能、引脚 1、隐藏脚、裸露焊盘和视图方向。焊盘尺寸见 I-01",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "料号/封装名/规格书页码",
+          "points": 1.2,
+          "stage": "I"
+        },
+        {
+          "id": "A-06",
+          "title": "层叠表已确认",
+          "criterion": "层数、介质厚度、铜厚、板材与板厂回复一致",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "板厂层叠截图/版本号",
+          "points": 0.9,
+          "stage": "I"
+        },
+        {
+          "id": "A-07",
+          "title": "设计规则已按项目设置",
+          "criterion": "确认活动约束、数值、单位、网络类、优先级与例外确实生效，保存规则快照",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "规则参数、优先级、生效对象",
+          "points": 1,
+          "stage": "I"
+        },
+        {
+          "id": "A-08",
+          "title": "版本、日期、变更记录",
+          "criterion": "版本、日期和变更可追溯。板上是否印日期按项目约定",
+          "check": "manual",
+          "severity": "P2",
+          "evidence": "版本号/日期",
+          "points": 0.3,
+          "stage": "I"
+        },
+        {
+          "id": "A-09",
+          "severity": "P0",
+          "check": "semi",
+          "title": "电源与接口电气边界",
+          "criterion": "逐路核对最坏输入、容差、时序、电流、复用、电平、上拉和掉电反灌，超限或关键条件不明不得放行",
+          "evidence": "源与负载引脚、上下限、手册页、模式表",
+          "added": true,
+          "points": 1.9,
+          "stage": "I"
+        },
+        {
+          "id": "A-10",
+          "severity": "P0",
+          "check": "semi",
+          "title": "对象、权限与基线",
+          "criterion": "锁定工程、板、原理图、版本、改动范围与固定件。可恢复基线已验证，隔离试验，无未终止并发写入",
+          "evidence": "UUID、版本哈希、恢复点、任务终态",
+          "added": true,
+          "points": 1.3,
+          "stage": "I"
+        }
+      ],
+      "points": 10
+    },
+    {
+      "id": "B",
+      "name": "板框与机械",
+      "refs": [
+        "IPC-2222",
+        "板厂工艺表",
+        "结构图"
+      ],
+      "items": [
+        {
+          "id": "B-01",
+          "title": "板框闭合、无自交、位于板框层",
+          "criterion": "板框层外环及内槽轮廓闭合，弧线、断点、重段、分叉、孤段和自交均复核，覆铜边框不得替代板框",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "板框层号/闭合性",
+          "points": 2,
+          "stage": "L"
+        },
+        {
+          "id": "B-02",
+          "title": "外形尺寸与结构图一致",
+          "criterion": "按确认图纸或获准设计参数比较长宽、圆角、缺口、基准和公差。无依据的尺寸仅作候选",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "实测尺寸与图纸尺寸",
+          "points": 1.4,
+          "stage": "L"
+        },
+        {
+          "id": "B-03",
+          "title": "安装孔位置、孔径、禁布环",
+          "criterion": "孔位与结构一致；孔环与螺钉头避让满足装配",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "孔坐标/孔径/避让量",
+          "points": 1,
+          "stage": "L"
+        },
+        {
+          "id": "B-04",
+          "title": "器件与板边装配余量",
+          "criterion": "按铣边或分板方式核对器件本体与装配应力区，授权悬挑单列。实际铜边另查 H-06",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "最近距离",
+          "points": 0.8,
+          "stage": "L"
+        },
+        {
+          "id": "B-05",
+          "title": "拼板与分板方案",
+          "criterion": "按选定工艺明确工艺边、连接桥及分板方式，工装实测见 H-08 和 H-10",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "拼板图/工艺参数",
+          "points": 0.4,
+          "stage": "O"
+        },
+        {
+          "id": "B-06",
+          "title": "基准点位置预留",
+          "criterion": "依据装配方的单板与拼板要求预留全局和局部 Mark 区，数量与位置有依据",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "数量/坐标/开窗",
+          "points": 0.4,
+          "stage": "L"
+        },
+        {
+          "id": "B-07",
+          "title": "3D 干涉",
+          "criterion": "对照结构模型或尺寸链，核对装配、散热、操作、插拔与声孔空间。确定干涉阻断",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "干涉部位/截图",
+          "points": 1,
+          "stage": "L"
+        },
+        {
+          "id": "B-08",
+          "severity": "P0",
+          "check": "semi",
+          "title": "沉板与板边接口",
+          "criterion": "逐一核对板厚、沉板铣槽、定位孔、壳脚、焊盘到板边、插拔公差与线缆可达性",
+          "evidence": "原厂图页、基准、槽宽深、壳脚边距",
+          "added": true,
+          "points": 2,
+          "stage": "L"
+        }
+      ],
+      "points": 9
+    },
+    {
+      "id": "C",
+      "name": "层叠与阻抗",
+      "refs": [
+        "IPC-2221",
+        "板厂层叠能力"
+      ],
+      "items": [
+        {
+          "id": "C-01",
+          "title": "层叠与板厂能力匹配",
+          "criterion": "核对所选工艺的实际层叠、介质、铜厚、孔径及孔深比。非常规工艺须有书面确认",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "层叠表与工艺表对照",
+          "points": 1,
+          "stage": "I"
+        },
+        {
+          "id": "C-02",
+          "title": "参考地方案",
+          "criterion": "按层数和器件要求规划连续参考地，指定完整地平面时必须满足。双层板给出可验证的回流方案",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "逐层参考图与回流方案",
+          "points": 1.5,
+          "stage": "L"
+        },
+        {
+          "id": "C-03",
+          "title": "受控阻抗目标",
+          "criterion": "需控阻时明确网络、目标和容差、层叠、参考层、线宽与间距来源，实布另核",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "网络/目标阻抗/线宽间距",
+          "points": 1.2,
+          "stage": "L"
+        },
+        {
+          "id": "C-04",
+          "title": "参考层规划",
+          "criterion": "给每组敏感网指定参考层与避让分割的通道，换参考层时预留返回路径",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "跨分割位置/网络",
+          "points": 0.9,
+          "stage": "R"
+        },
+        {
+          "id": "C-05",
+          "title": "板厚与拼板匹配",
+          "criterion": "板厚/尺寸组合不导致翘曲或 V-cut 困难",
+          "check": "manual",
+          "severity": "P2",
+          "evidence": "板厚/尺寸",
+          "points": 0.4,
+          "stage": "O"
+        }
+      ],
+      "points": 5
+    },
+    {
+      "id": "D",
+      "name": "布局",
+      "refs": [
+        "IPC-2221",
+        "IPC-7351",
+        "Altium 设计评审清单"
+      ],
+      "items": [
+        {
+          "id": "D-01",
+          "title": "去耦电容靠近电源引脚",
+          "criterion": "核对每个供电脚及稳压输出的对应电容、地端与本地回路，实测中心距和预计回路。无充分依据时列待证",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "位号/网名/距离 mm",
+          "points": 1.6,
+          "stage": "L"
+        },
+        {
+          "id": "D-02",
+          "title": "晶振与时钟源",
+          "criterion": "晶振、负载电容靠近振荡脚，留出保护区与出入口，标注噪声源及最小距离。布线后另查 E-17",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "距离/周边器件",
+          "points": 1,
+          "stage": "L"
+        },
+        {
+          "id": "D-03",
+          "title": "端接电阻位置",
+          "criterion": "位于源端或按拓扑要求的位置",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "位号/拓扑位置",
+          "points": 0.5,
+          "stage": "L"
+        },
+        {
+          "id": "D-04",
+          "title": "EMI 滤波器位置",
+          "criterion": "靠近出板点（连接器/板边/屏蔽层入口）",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "位号/入口位置",
+          "points": 0.5,
+          "stage": "L"
+        },
+        {
+          "id": "D-05",
+          "title": "功率器件散热铜面积",
+          "criterion": "铜面积/散热过孔满足热设计估算",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "器件/铜面积/过孔数",
+          "points": 0.7,
+          "stage": "L"
+        },
+        {
+          "id": "D-06",
+          "title": "高热容器件与小器件间距",
+          "criterion": "按焊接温度、热容量及维修要求核查相邻小器件，记录热影响与间距",
+          "check": "manual",
+          "severity": "P2",
+          "evidence": "位号/间距",
+          "points": 0.4,
+          "stage": "L"
+        },
+        {
+          "id": "D-07",
+          "title": "连接器方向与引脚定义",
+          "criterion": "开口方向、1 脚位置、丝印引脚定义与结构一致",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "连接器位号/方向",
+          "points": 1,
+          "stage": "L"
+        },
+        {
+          "id": "D-08",
+          "title": "极性器件方向与标识",
+          "criterion": "按料号逐件核对极性、引脚 1 和可辨识装配标记。不同器件无须朝同一方向",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "位号/方向/丝印",
+          "points": 0.9,
+          "stage": "L"
+        },
+        {
+          "id": "D-09",
+          "title": "返修与工具空间",
+          "criterion": "检查焊接烙铁、热风、拆卸及周边高件影响。铜间距与贴装吸嘴分项检查",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "最小间距/器件对",
+          "points": 1.1,
+          "stage": "L"
+        },
+        {
+          "id": "D-10",
+          "title": "分层禁区",
+          "criterion": "按禁区定义核对指定层、对象类型、豁免及边界，未经许可侵入数为零",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "区域/越界对象",
+          "points": 1,
+          "stage": "L"
+        },
+        {
+          "id": "D-11",
+          "title": "测试点可达",
+          "criterion": "不在器件阴影下、可被探针或夹具接触",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "测试点位号/周边高度",
+          "points": 0.5,
+          "stage": "L"
+        },
+        {
+          "id": "D-12",
+          "title": "隔离边界与预算",
+          "criterion": "先按适用标准明确隔离等级、工作与瞬态电压、海拔、材料组、污染等级及涂层资格，分别给出间隙和爬电门槛",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "标准版本、条件、间隙与爬电预算",
+          "points": 0.9,
+          "stage": "L"
+        },
+        {
+          "id": "D-13",
+          "title": "可调器件旋向",
+          "criterion": "顺时针增大信号/电压（或符合项目约定）",
+          "check": "manual",
+          "severity": "P2",
+          "evidence": "位号/约定",
+          "points": 0.2,
+          "stage": "L"
+        },
+        {
+          "id": "D-14",
+          "title": "调试口机械可达",
+          "criterion": "核实插拔方向、探针行程和周边高度，接口电气定义另查 J-03",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "接口位号/周边器件",
+          "points": 0.4,
+          "stage": "L"
+        },
+        {
+          "id": "D-15",
+          "severity": "P1",
+          "check": "semi",
+          "title": "按芯片划分子模块",
+          "criterion": "放置前按每颗芯片及真实引脚列出外围、接口和回路，子模块集中，跨区例外有依据。共享电源不代替主归属",
+          "evidence": "归属表、分区图、跨区理由",
+          "added": true,
+          "points": 1.9,
+          "stage": "L"
+        },
+        {
+          "id": "D-16",
+          "severity": "P0",
+          "check": "semi",
+          "title": "不同器件焊盘净距及本体干涉",
+          "criterion": "同层或共层焊盘含同网，按旋转后的真实铜边测最小距离，无不允许的相交且达到项目值。本体无真实干涉",
+          "evidence": "位号与焊盘对、层、净距、阈值、差值",
+          "added": true,
+          "points": 2.3,
+          "stage": "L"
+        },
+        {
+          "id": "D-17",
+          "severity": "P1",
+          "check": "semi",
+          "title": "扇出与回流预排",
+          "criterion": "先预留晶振保护、差分、功率、地孔及换层空间。关键网络实际试逃线，孔线、孔孔、板边与通道均可达",
+          "evidence": "关键网试布、候选孔、最窄通道及阻塞点",
+          "added": true,
+          "points": 2.1,
+          "stage": "L"
+        }
+      ],
+      "points": 17
+    },
+    {
+      "id": "E",
+      "name": "布线",
+      "refs": [
+        "IPC-2221",
+        "IPC-2152",
+        "项目规则"
+      ],
+      "items": [
+        {
+          "id": "E-01",
+          "title": "无未布线网络",
+          "criterion": "对照应连接端点，逐网核对原生飞线和实际连通，含电源、地、同号多焊盘、零长度及隐藏项",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "端点清单、逐网飞线和未连明细",
+          "points": 2.6,
+          "stage": "R"
+        },
+        {
+          "id": "E-02",
+          "title": "载流线宽",
+          "criterion": "按电流、温升、铜厚、层别计算，实宽 ≥ 计算值",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "网名/电流/计算宽/实宽",
+          "points": 1.5,
+          "stage": "R"
+        },
+        {
+          "id": "E-03",
+          "title": "过孔载流",
+          "criterion": "按孔壁有效镀铜、并联分流、温升和压降核对路径载流，不能只数过孔",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网名/过孔数/孔径",
+          "points": 0.8,
+          "stage": "R"
+        },
+        {
+          "id": "E-04",
+          "title": "地脚接入路径",
+          "criterion": "按器件要求核实地脚至真实地铜的短回路和阻抗，允许经验证的同层直连或共用路径",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "位号/焊盘/过孔",
+          "points": 0.7,
+          "stage": "R"
+        },
+        {
+          "id": "E-05",
+          "title": "换层回流",
+          "criterion": "检查每个关键信号的换层处是否有相应的低阻抗返回通路及合适的参考转换结构",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网络/层/断点",
+          "points": 0.7,
+          "stage": "R"
+        },
+        {
+          "id": "E-06",
+          "title": "差分对",
+          "criterion": "按接收端与模式逐对核对极性、时延偏差、耦合长度、间距、阻抗和换层。禁止用整网总铜长代替端点路径",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "对名/长度差/间距",
+          "points": 1.1,
+          "stage": "R"
+        },
+        {
+          "id": "E-07",
+          "title": "总线时序",
+          "criterion": "只比较规范要求的匹配组，按时序预算核实端点、封装与层传播差异",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "组名/各线长度",
+          "points": 0.6,
+          "stage": "R"
+        },
+        {
+          "id": "E-08",
+          "title": "残桩与悬空铜",
+          "criterion": "按端点和速率检查过孔残桩、悬空导线与分支预算，区分合法测试结构",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "位置/长度",
+          "points": 0.5,
+          "stage": "R"
+        },
+        {
+          "id": "E-09",
+          "title": "实布跨分割",
+          "criterion": "逐层投影检查高速、时钟、反馈等敏感线是否跨空洞或分割。未经专项论证不得以缝合电容自动放行",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网络/跨越位置",
+          "points": 0.7,
+          "stage": "R"
+        },
+        {
+          "id": "E-10",
+          "title": "相邻层平行走线",
+          "criterion": "长距离平行段不超过串扰预算",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网络对/平行长度/间距",
+          "points": 0.4,
+          "stage": "R"
+        },
+        {
+          "id": "E-11",
+          "title": "折角及分支",
+          "criterion": "本工作区禁止焊盘外直角、锐角及直角 T 形分支，按相连图元检查，采用 45° 或弧形过渡",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "逐层折点、分支和焊盘边界",
+          "points": 0.5,
+          "stage": "R"
+        },
+        {
+          "id": "E-12",
+          "title": "功率铜最窄截面",
+          "criterion": "按批准的温升、电流与铜厚核对最窄有效铜宽、辐条及汇流处，不能用总面积代替",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "瓶颈位置/最窄宽度",
+          "points": 1,
+          "stage": "R"
+        },
+        {
+          "id": "E-13",
+          "severity": "P0",
+          "check": "semi",
+          "title": "异网短路与非法接触",
+          "criterion": "逐层检查焊盘、走线、孔、铜皮及泪滴，无未经设计的异网接触。合法 Net Tie 须有指定对象与位置",
+          "evidence": "网络对、对象 ID、层、坐标与实距",
+          "added": true,
+          "points": 3,
+          "stage": "L"
+        },
+        {
+          "id": "E-14",
+          "severity": "P0",
+          "check": "semi",
+          "title": "逐个换层导通",
+          "criterion": "每处换层有同网且贯通目标层的孔或通孔焊盘，导出、提交与回读一致。零长度飞线亦算断点",
+          "evidence": "起止层、坐标、桥接 ID、计划与实测",
+          "added": true,
+          "points": 2.3,
+          "stage": "R"
+        },
+        {
+          "id": "E-15",
+          "severity": "P1",
+          "check": "semi",
+          "title": "焊盘引出与相邻脚间穿线",
+          "criterion": "走线按焊盘中心线进入并充分搭接，要求落中心时核坐标。相邻 IC 脚间不穿无关网络",
+          "evidence": "位号、脚对、网络、偏移与局部图",
+          "added": true,
+          "points": 1.3,
+          "stage": "R"
+        },
+        {
+          "id": "E-16",
+          "severity": "P0",
+          "check": "semi",
+          "title": "过孔到焊盘及盘中孔",
+          "criterion": "布局查候选、布线查实物。铜环外缘至同网及异网焊盘铜边均达到目标，盘中孔须有特批工艺。无孔但需换层不可判过",
+          "evidence": "最近孔与焊盘、外径、净距、钻孔及工艺",
+          "added": true,
+          "points": 1.6,
+          "stage": "L"
+        },
+        {
+          "id": "E-17",
+          "severity": "P0",
+          "check": "semi",
+          "title": "晶振全层保护与包地",
+          "criterion": "逐层检查晶振、负载电容、振荡引脚通道及外扩区，无白名单外的线、孔、铜、焊盘。按手册核实禁铜、护线与缝合接地",
+          "evidence": "保护多边形、逐层最近铜边、侵入对象、地连接",
+          "added": true,
+          "points": 2,
+          "stage": "R"
+        },
+        {
+          "id": "E-18",
+          "severity": "P1",
+          "check": "semi",
+          "title": "供电滤波与负载路径",
+          "criterion": "项目指定的并联电容组按供电方向经过大电容焊盘、小电容焊盘再到负载，检查地端闭合。稳压器按手册核对",
+          "evidence": "源、经过焊盘、负载、地端路径及回路长度",
+          "added": true,
+          "points": 1.2,
+          "stage": "R"
+        },
+        {
+          "id": "E-19",
+          "severity": "P1",
+          "check": "semi",
+          "title": "走线绕行及换层预算",
+          "criterion": "按端点查多余折返、冗余孔、功率路径换层上限，列出最长绕行段和限制原因。指定串接测试点在线无独立支岔",
+          "evidence": "端点、实长、预算、孔数、分支图",
+          "added": true,
+          "points": 1.5,
+          "stage": "R"
+        }
+      ],
+      "points": 24
+    },
+    {
+      "id": "F",
+      "name": "电源与地",
+      "refs": [
+        "IPC-2221",
+        "PDN 分析"
+      ],
+      "items": [
+        {
+          "id": "F-01",
+          "title": "地铜缝合",
+          "criterion": "按项目核对边缘、换层、敏感区与跨层地之间的缝合位置和间距",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "孤岛位置/缝合间距",
+          "points": 1,
+          "stage": "R"
+        },
+        {
+          "id": "F-02",
+          "title": "多地与隔离拓扑",
+          "criterion": "按器件手册和系统架构核对共地、单点、受控网桥或隔离关系，未授权的断开和桥接为零",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "连接点位置",
+          "points": 1,
+          "stage": "L"
+        },
+        {
+          "id": "F-03",
+          "title": "供电与返回压降",
+          "criterion": "以最坏负载核算从输入到负载及回程的压降与供电裕量",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网名/电流/压降估算",
+          "points": 1,
+          "stage": "R"
+        },
+        {
+          "id": "F-04",
+          "title": "去耦回路共阻抗",
+          "criterion": "逐颗核对去耦返回路径、环路及共享阻抗。按手册判断是否需要独立过孔，不以孔数代替",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "引脚到电容及地端回路、共享段",
+          "points": 0.8,
+          "stage": "R"
+        },
+        {
+          "id": "F-05",
+          "title": "孤岛与悬浮铜",
+          "criterion": "逐区确认真实连接及用途，清除无用途孤岛和悬浮铜，载流窄颈另见 E-12",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "孤岛 ID、网络、接入证据",
+          "points": 1,
+          "stage": "R"
+        },
+        {
+          "id": "F-06",
+          "severity": "P0",
+          "check": "semi",
+          "title": "实铺铜与地端接入",
+          "criterion": "重铺后核对真实填充、热焊盘辐条、地脚和缝合孔接入、参考路径。只有边框或已撤销的孔不算连接",
+          "evidence": "填充 ID、层、有效铜形、地脚连通表",
+          "added": true,
+          "points": 3.7,
+          "stage": "R"
+        },
+        {
+          "id": "F-07",
+          "severity": "P2",
+          "check": "manual",
+          "title": "功率铜轮廓",
+          "criterion": "在载流与回流达标后检查沿出线方向自然过渡、少台阶、少碎角。功能未核实前不得给美观分",
+          "evidence": "铜皮轮廓图及最窄处",
+          "added": true,
+          "points": 0.5,
+          "stage": "R"
+        }
+      ],
+      "points": 9
+    },
+    {
+      "id": "G",
+      "name": "SI / EMC / ESD / 安规",
+      "refs": [
+        "IPC-2221",
+        "IEC 60664",
+        "项目认证要求"
+      ],
+      "items": [
+        {
+          "id": "G-01",
+          "title": "阻抗过渡",
+          "criterion": "按预算评估焊盘、连接器、过孔、反焊盘和分支的不连续性，给出评估依据",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网络/换层位置/回流过孔",
+          "points": 0.9,
+          "stage": "R"
+        },
+        {
+          "id": "G-02",
+          "title": "敏感线与噪声源",
+          "criterion": "核对模拟、反馈与其他敏感网络对开关节点、磁件、高 di/dt 回路的避让，晶振专项另查 E-17",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "网络/穿越区域",
+          "points": 0.8,
+          "stage": "R"
+        },
+        {
+          "id": "G-03",
+          "title": "接口保护与泄放",
+          "criterion": "按接口要求确认防护方案。采用 TVS 时接口先到钳位节点，支路短、泄放回路低阻抗，未保护段远离敏感线",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "位号/拓扑",
+          "points": 1.4,
+          "stage": "L"
+        },
+        {
+          "id": "G-04",
+          "title": "屏蔽罩",
+          "criterion": "需要屏蔽处有占位、开窗与接地焊盘",
+          "check": "manual",
+          "severity": "P2",
+          "evidence": "位置/封装",
+          "points": 0.4,
+          "stage": "L"
+        },
+        {
+          "id": "G-05",
+          "title": "实板爬电与间隙",
+          "criterion": "按 D-12 门槛分别实测沿面路径和空气最短距离，计入槽、器件和装配环境。不明条件不判合格",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "最短空气与沿面路径、限值、余量",
+          "points": 1,
+          "stage": "R"
+        },
+        {
+          "id": "G-06",
+          "title": "天线净空区",
+          "criterion": "按天线厂商对各层、馈点、匹配、壳体及金属的规定逐项核实，标明获准结构",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "区域/越界对象",
+          "points": 0.9,
+          "stage": "L"
+        },
+        {
+          "id": "G-07",
+          "title": "双层板地环路",
+          "criterion": "回流路径明确，无大环路；关键信号下方有地铜",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "回流路径描述",
+          "points": 0.6,
+          "stage": "R"
+        }
+      ],
+      "points": 6
+    },
+    {
+      "id": "H",
+      "name": "可制造性（DFM）",
+      "refs": [
+        "IPC-A-600",
+        "板厂工艺能力表",
+        "JLC DFM 检查范围"
+      ],
+      "items": [
+        {
+          "id": "H-01",
+          "title": "最小线宽与线距",
+          "criterion": "≥ 板厂最小能力（含外层/内层分别取值）",
+          "check": "auto",
+          "severity": "P0",
+          "evidence": "实测最小值/位置",
+          "points": 1.1,
+          "stage": "R"
+        },
+        {
+          "id": "H-02",
+          "title": "最小孔径与孔环",
+          "criterion": "≥ 板厂最小机械孔/孔环（含过孔与插件孔）",
+          "check": "auto",
+          "severity": "P0",
+          "evidence": "孔清单/最小值",
+          "points": 1,
+          "stage": "R"
+        },
+        {
+          "id": "H-03",
+          "title": "阻焊开窗与阻焊桥",
+          "criterion": "开窗单边余量满足工艺；桥宽不小于工艺值",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "开窗尺寸/桥宽",
+          "points": 0.8,
+          "stage": "R"
+        },
+        {
+          "id": "H-04",
+          "title": "丝印与开窗",
+          "criterion": "实际字符与图形不压需避让的开窗、裸铜和露孔，检查位号相交。盖油孔按工艺约定",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "重叠对象",
+          "points": 0.5,
+          "stage": "R"
+        },
+        {
+          "id": "H-05",
+          "title": "丝印字符可读",
+          "criterion": "按装配视角检查字号、线宽、朝向和对应关系，方向按项目阅读约定",
+          "check": "semi",
+          "severity": "P2",
+          "evidence": "最小值",
+          "points": 0.4,
+          "stage": "R"
+        },
+        {
+          "id": "H-06",
+          "title": "铜到板边距离",
+          "criterion": "≥ 板厂要求（V-cut 区单独要求）",
+          "check": "auto",
+          "severity": "P1",
+          "evidence": "最小值/位置",
+          "points": 0.8,
+          "stage": "R"
+        },
+        {
+          "id": "H-07",
+          "title": "孔到孔、孔到铜间距",
+          "criterion": "按板厂孔类别核实孔壁到孔壁、孔壁到铜的间距，铜环到焊盘另查 E-16",
+          "check": "auto",
+          "severity": "P1",
+          "evidence": "最小值/孔对",
+          "points": 1,
+          "stage": "R"
+        },
+        {
+          "id": "H-08",
+          "title": "V-cut 与槽孔",
+          "criterion": "V-cut 位置、深度、连接桥数量合理，不与孔冲突",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "拼板图/剖面",
+          "points": 0.4,
+          "stage": "O"
+        },
+        {
+          "id": "H-09",
+          "title": "板框与禁布/铣槽一致",
+          "criterion": "禁布带随板框形状，无网络跨越铣削区",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "越界网络",
+          "points": 0.7,
+          "stage": "R"
+        },
+        {
+          "id": "H-10",
+          "title": "拼板尺寸与工艺边",
+          "criterion": "拼板长宽、工艺边、夹持区满足产线要求",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "拼板尺寸",
+          "points": 0.3,
+          "stage": "O"
+        }
+      ],
+      "points": 7
+    },
+    {
+      "id": "I",
+      "name": "可装配性（DFA）",
+      "refs": [
+        "IPC-A-610",
+        "IPC-7351",
+        "SMT 工艺"
+      ],
+      "items": [
+        {
+          "id": "I-01",
+          "title": "焊盘、散热盘与工艺",
+          "criterion": "对照推荐焊盘及工艺修订核对尺寸、脚距、散热盘和开窗，按器件需求确认热孔及塞孔处理",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "料号/封装/规格书",
+          "points": 1.2,
+          "stage": "L"
+        },
+        {
+          "id": "I-02",
+          "title": "实际贴装空间",
+          "criterion": "核对吸嘴、贴装高度、工艺禁区和回流要求，按装配方限值检查",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "最小间距/器件对",
+          "points": 0.7,
+          "stage": "L"
+        },
+        {
+          "id": "I-03",
+          "title": "坐标文件的极性方向",
+          "criterion": "按库零度、视图、底面镜像、贴片机约定与实物引脚 1 比较，不能按 BOM 推断旋转角",
+          "check": "manual",
+          "severity": "P0",
+          "evidence": "位号/角度/方向",
+          "points": 0.9,
+          "stage": "O"
+        },
+        {
+          "id": "I-04",
+          "title": "实际基准点",
+          "criterion": "核实实际 Mark 数量、位置、开窗、背景及相机可视区，满足已选装配产线要求",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "数量/坐标/开窗",
+          "points": 0.4,
+          "stage": "O"
+        },
+        {
+          "id": "I-05",
+          "title": "钢网开窗",
+          "criterion": "按钢网厚度、开口几何与装配工艺审核面积比和脱模，按要求分窗，记录采用的门槛及来源",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "开窗尺寸/面积比",
+          "points": 0.6,
+          "stage": "O"
+        },
+        {
+          "id": "I-06",
+          "title": "装配变体三方一致",
+          "criterion": "按实际贴装变体核对位号、数量、封装、坐标和面别，单列 DNP、手插件和非贴装件",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "差异清单",
+          "points": 1.2,
+          "stage": "O"
+        }
+      ],
+      "points": 5
+    },
+    {
+      "id": "J",
+      "name": "测试与交付",
+      "refs": [
+        "IPC-A-600",
+        "项目流程"
+      ],
+      "items": [
+        {
+          "id": "J-01",
+          "title": "测试点覆盖",
+          "criterion": "关键电源轨、复位、调试口均有测试点",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "网名/测试点位号",
+          "points": 0.6,
+          "stage": "L"
+        },
+        {
+          "id": "J-02",
+          "title": "测试点尺寸与间距",
+          "criterion": "满足探针直径与探针间距，距板边满足夹具要求",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "直径/间距/边距",
+          "points": 0.5,
+          "stage": "L"
+        },
+        {
+          "id": "J-03",
+          "title": "调试口电气定义",
+          "criterion": "核对针序、地、电压、复位、模式、标记与调试器定义，空间另查 D-14",
+          "check": "manual",
+          "severity": "P1",
+          "evidence": "接口位号/丝印",
+          "points": 0.5,
+          "stage": "O"
+        },
+        {
+          "id": "J-04",
+          "title": "生产图形完整性",
+          "criterion": "独立回读 Gerber 或约定生产格式，对照层序、极性、镜像、实际铜、开窗、丝印、外形和预期空层",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "层清单/对比截图",
+          "points": 1.1,
+          "stage": "O"
+        },
+        {
+          "id": "J-05",
+          "title": "钻孔与表面处理",
+          "criterion": "核对金属化与非金属化孔、槽及钻孔对位。表面处理须与订单和工艺文件交叉核对",
+          "check": "semi",
+          "severity": "P0",
+          "evidence": "孔表、订单与工艺说明",
+          "points": 0.9,
+          "stage": "O"
+        },
+        {
+          "id": "J-06",
+          "title": "装配图与位号图",
+          "criterion": "有顶/底面装配图，位号清晰，版本与 PCB 一致",
+          "check": "manual",
+          "severity": "P2",
+          "evidence": "图纸版本",
+          "points": 0.4,
+          "stage": "O"
+        }
+      ],
+      "points": 4
+    },
+    {
+      "id": "K",
+      "name": "记录与结论",
+      "refs": [
+        "项目流程",
+        "评审制度"
+      ],
+      "items": [
+        {
+          "id": "K-01",
+          "title": "阶段检查留档",
+          "criterion": "输入阶段留 ERC，布局及之后留 DRC 规则、时间、工具版本、原始计数和可复现命令，结果另判",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "时间/规则版本/计数",
+          "points": 0.4,
+          "stage": "I"
+        },
+        {
+          "id": "K-02",
+          "title": "未检查项清单",
+          "criterion": "对照当前阶段完整列出未查、截断、缺资料、人工项及原因，逐项给出补查方法",
+          "check": "semi",
+          "severity": "P1",
+          "evidence": "缺口、原因及补查方法",
+          "points": 0.4,
+          "stage": "I"
+        },
+        {
+          "id": "K-03",
+          "title": "遗留风险与结论",
+          "criterion": "记录失败项、责任人、处理动作和复测结果，结论与回读一致，未通过不得标记完成",
+          "check": "manual",
+          "severity": "P2",
+          "evidence": "风险、责任人、处置、复测",
+          "points": 0.4,
+          "stage": "I"
+        },
+        {
+          "id": "K-04",
+          "severity": "P0",
+          "check": "semi",
+          "title": "阶段 DRC 与禁止带错推进",
+          "criterion": "核对原生检查状态及逐条明细。布局仅容许预期未连，布线交付错误与飞线均为零，无漏跑或未知结果。阻断时回退复测",
+          "evidence": "原生明细、分阶段退出码、修正与复测",
+          "added": true,
+          "points": 1.7,
+          "stage": "L"
+        },
+        {
+          "id": "K-05",
+          "severity": "P0",
+          "check": "semi",
+          "title": "写入与重开一致",
+          "criterion": "隔离候选先验收再移交。重开核对板框、元件、固定项、网络、层、线孔、铜、失效引用及变更，失败版本不得覆盖工作板",
+          "evidence": "前后快照哈希、对象差异、重开日志",
+          "added": true,
+          "points": 1.1,
+          "stage": "L"
+        }
+      ],
+      "points": 4
+    }
+  ],
+  "stages": {
+    "I": "输入",
+    "L": "布局",
+    "R": "布线",
+    "O": "交付"
+  }
+}

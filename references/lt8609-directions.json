@@ -1,0 +1,43 @@
+{
+  "mpn": "LT8609AJDDM#WTRPBF",
+  "sampleCount": 1,
+  "scope": "local fanout only; no output bridge, returns, values, widths or signoff",
+  "directions": {
+    "VIN": [
+      1,
+      1
+    ],
+    "SW": [
+      -1,
+      0
+    ],
+    "BST": [
+      -1,
+      0
+    ],
+    "INTVCC": [
+      -1,
+      -1
+    ],
+    "RT": [
+      -1,
+      -1
+    ],
+    "SYNC": [
+      0,
+      -1
+    ],
+    "PG": [
+      1,
+      0
+    ],
+    "TR/SS": [
+      1,
+      -1
+    ],
+    "FB": [
+      1,
+      -1
+    ]
+  }
+}

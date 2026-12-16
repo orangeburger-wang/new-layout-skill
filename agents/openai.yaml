@@ -1,0 +1,4 @@
+interface:
+  display_name: "New Layout Skill · 嘉立创模块设计"
+  short_description: "从原理图划分模块，验证拥挤引脚组、供电与回流，逐网预检、纠偏和回读"
+  default_prompt: "请用 $new-layout-skill 按当前授权阶段独立完成嘉立创 PCB 设计。先核原理图与约束，再做单模块，最后集成。禁止嘉立创自动布线，逐网验证并保留可复测证据。"
